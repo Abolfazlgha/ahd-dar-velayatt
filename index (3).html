@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c2d"><title>عهددار ولایت</title>
+<style>
+:root{--g:#123c2d;--g2:#1d5b43;--gold:#d8b56d;--bg:#f7f4ec;--ink:#202820;--muted:#6d766e;--red:#a83d35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+.wrap{width:min(980px,92%);margin:auto}header{background:linear-gradient(135deg,#0d2b22,#1c563e);color:#fff;padding:18px 0 34px;border-bottom:4px solid var(--gold)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:bold;font-size:21px;color:#e7ca83}.navlinks{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.navlinks a{color:white}
+.hero{padding:35px 0 12px}.hero small{color:#e7ca83}.hero h1{font-size:clamp(28px,6vw,45px);margin:7px 0}.hero p{color:#e3eae5;margin:0}
+main{padding:24px 0 50px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+button,.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--g);color:white;font:inherit;font-size:13px;cursor:pointer}
+button.gold,.btn.gold{background:var(--gold);color:#1b2b21}button.light{background:#e8eee9;color:var(--g)}button.red{background:var(--red)}
+.panel,.post{background:white;border:1px solid #e8e4da;border-radius:14px;padding:17px;margin:13px 0;box-shadow:0 4px 15px #17291a09}
+h2{font-size:21px;margin:8px 0 12px}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;margin:9px 0 4px}input,textarea,select{width:100%;padding:11px;border:1px solid #d9ded8;border-radius:9px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.hidden{display:none!important}.tag{display:inline-block;background:#eaf2ec;color:var(--g2);padding:2px 9px;border-radius:20px;font-size:11px}
+.post img,.post video{max-width:100%;max-height:420px;display:block;margin:12px auto;border-radius:10px}.post h3{margin:5px 0}.postbody{white-space:pre-wrap;overflow-wrap:anywhere}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button.active{background:var(--gold);color:#18271f}
+.notice{background:#fff5df;border-right:4px solid var(--gold);padding:12px;border-radius:9px;font-size:12px;color:#655638}
+footer{background:#10291f;color:#dce7df;padding:22px 0;font-size:12px}
+#status{font-size:13px;margin:8px 0;color:var(--g2)}.empty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){.brand{font-size:18px}.hero{padding-top:25px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav><div class="brand">𓆩 عَهددارِ وِلایَت 𓆪</div><div class="navlinks"><a href="#feed">خانه</a><a href="#submit">ارسال مطلب</a><a href="#account">حساب کاربری</a></div></nav>
+<section class="hero"><small>رسانه فرهنگی، تاریخی و خبری</small><h1>ایران؛ تاریخ، هویت، آینده</h1><p>مطالب اعضا پس از بررسی و تأیید مدیریت منتشر می‌شوند.</p></section>
+</div></header>
+<main class="wrap">
+<div class="notice"><b>نسخه آزمایشی:</b> این فایل برای نمایش روند سایت روی همین مرورگر ساخته شده است. حساب‌ها و مطالب هنوز آنلاین و مشترک بین کاربران نیستند و امنیت یک سامانه واقعی را ندارند. برای انتشار عمومی باید به سرور، پایگاه داده و فضای ذخیره‌سازی متصل شود.</div>
+<section class="panel" id="account">
+<h2>حساب کاربری</h2><div id="signedOut">
+<div class="tabs"><button class="active" id="loginTab" onclick="showAuth('login')">ورود</button><button class="light" id="registerTab" onclick="showAuth('register')">ثبت‌نام</button></div>
+<div id="loginForm"><label>نام کاربری</label><input id="loginName" autocomplete="username"><label>رمز عبور</label><input id="loginPass" type="password" autocomplete="current-password"><p><button onclick="login()">ورود به حساب</button></p></div>
+<div id="registerForm" class="hidden"><label>نام نمایشی</label><input id="regDisplay" maxlength="35"><label>نام کاربری</label><input id="regName" maxlength="24" autocomplete="username"><label>رمز عبور</label><input id="regPass" type="password" minlength="6" autocomplete="new-password"><p><button onclick="register()">ساخت حساب</button></p><p class="muted">در نمونه آزمایشی، نخستین حسابی که ساخته شود مدیر نمونه خواهد بود.</p></div>
+</div>
+<div id="signedIn" class="hidden"><p>وارد شده‌اید: <b id="who"></b> <span class="tag" id="role"></span></p><button class="light" onclick="logout()">خروج</button></div><div id="status" role="status"></div>
+</section>
+<section class="panel hidden" id="submit"><h2>ارسال مطلب برای بررسی</h2>
+<label>عنوان مطلب</label><input id="postTitle" maxlength="100" placeholder="عنوان مطلب را بنویسید">
+<div class="row"><div><label>دسته‌بندی</label><select id="postCategory"><option>اخبار و رویدادها</option><option>مذهبی و فرهنگی</option><option>تاریخ و هویت ایران</option><option>سخنان و دیدگاه‌ها</option><option>تصاویر و پوسترها</option><option>فیلم</option></select></div><div><label>منبع مطلب</label><input id="postSource" maxlength="180" placeholder="نشانی یا نام منبع، در صورت وجود"></div></div>
+<label>متن مطلب</label><textarea id="postText" maxlength="5000" placeholder="متن خود را بنویسید..."></textarea>
+<label>پیوست عکس یا فیلم اختیاری</label><input id="postFile" type="file" accept="image/*,video/mp4,video/webm,video/quicktime">
+<p class="muted">در این نمونه فقط فایل‌های کوچک تا ۴ مگابایت قابل آزمایش‌اند.</p><button class="gold" onclick="submitPost()">ارسال برای تأیید مدیریت</button>
+</section>
+<section class="panel hidden" id="admin"><h2>پنل مدیریت</h2><p class="muted">مطالب اعضا را بررسی کن. پس از تأیید، در صفحه عمومی نمایش داده می‌شوند.</p><div id="pending"></div></section>
+<section id="feed"><h2>مطالب منتشرشده</h2><div id="posts"></div></section>
+</main><footer><div class="wrap"><b>𓆩 عهددار ولایت 𓆪</b><div>نسخه آزمایشی — برای راه‌اندازی واقعی به زیرساخت آنلاین نیاز است.</div></div></footer>
+<script>
+const KEY='ahd_demo_data_v2', SESSION='ahd_demo_session_v2';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"users":[],"posts":[]}');
+let current=JSON.parse(sessionStorage.getItem(SESSION)||'null');
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function msg(t){document.getElementById('status').textContent=t}
+function showAuth(mode){document.getElementById('loginForm').classList.toggle('hidden',mode!=='login');document.getElementById('registerForm').classList.toggle('hidden',mode!=='register');document.getElementById('loginTab').classList.toggle('active',mode==='login');document.getElementById('registerTab').classList.toggle('active',mode==='register')}
+function register(){let display=regDisplay.value.trim(),name=regName.value.trim().toLowerCase(),pass=regPass.value;if(!display||!name||pass.length<6)return msg('نام نمایشی، نام کاربری و رمز حداقل ۶ حرفی لازم است.');if(db.users.some(u=>u.name===name))return msg('این نام کاربری قبلاً ثبت شده است.');let role=db.users.length===0?'admin':'member';db.users.push({display,name,pass,role});save();current={name};sessionStorage.setItem(SESSION,JSON.stringify(current));render();msg(role==='admin'?'حساب مدیر نمونه ساخته شد.':'حساب آزمایشی ساخته شد.')}
+function login(){let name=loginName.value.trim().toLowerCase(),pass=loginPass.value,u=db.users.find(x=>x.name===name&&x.pass===pass);if(!u)return msg('نام کاربری یا رمز عبور درست نیست.');current={name};sessionStorage.setItem(SESSION,JSON.stringify(current));render();msg('با موفقیت وارد شدید.')}
+function logout(){current=null;sessionStorage.removeItem(SESSION);render();msg('از حساب خارج شدید.')}
+function user(){return current&&db.users.find(u=>u.name===current.name)}
+function submitPost(){let u=user();if(!u)return msg('ابتدا وارد حساب کاربری شوید.');let title=postTitle.value.trim(),text=postText.value.trim(),file=postFile.files[0];if(!title||(!text&&!file))return msg('عنوان و متن یا فایل مطلب را وارد کنید.');if(file&&file.size>4*1024*1024)return msg('حجم فایل باید کمتر از ۴ مگابایت باشد.');let finish=data=>{db.posts.unshift({id:Date.now(),author:u.display,title,text,category:postCategory.value,source:postSource.value.trim(),media:data||'',mediaType:file?file.type:'',status:'pending',date:new Date().toLocaleDateString('fa-IR')});save();postTitle.value=postText.value=postSource.value='';postFile.value='';render();msg('مطلب با موفقیت برای بررسی مدیریت ارسال شد.')};if(file){let r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file)}else finish('')}
+function media(p){if(!p.media)return '';if(p.mediaType.startsWith('image/'))return `<img src="${p.media}" alt="تصویر پیوست">`;if(p.mediaType.startsWith('video/'))return `<video controls playsinline src="${p.media}"></video>`;return ''}
+function approve(id,yes){let p=db.posts.find(x=>x.id===id);if(!p)return;p.status=yes?'published':'rejected';save();render()}
+function render(){let u=user();signedOut.classList.toggle('hidden',!!u);signedIn.classList.toggle('hidden',!u);submit.classList.toggle('hidden',!u);admin.classList.toggle('hidden',!u||u.role!=='admin');if(u){who.textContent=u.display;role.textContent=u.role==='admin'?'مدیر نمونه':'عضو';}
+posts.innerHTML=db.posts.filter(p=>p.status==='published').map(p=>`<article class="post"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3><div class="muted">نویسنده: ${esc(p.author)} · ${esc(p.date)}</div><div class="postbody">${esc(p.text)}</div>${media(p)}${p.source?`<p class="muted">منبع: ${esc(p.source)}</p>`:''}</article>`).join('')||'<div class="empty">هنوز مطلبی منتشر نشده است.</div>';
+pending.innerHTML=db.posts.filter(p=>p.status==='pending').map(p=>`<article class="post"><span class="tag">${esc(p.category)}</span><h3>${esc(p.title)}</h3><div class="muted">ارسال‌کننده: ${esc(p.author)} · ${esc(p.date)}</div><div class="postbody">${esc(p.text)}</div>${media(p)}${p.source?`<p class="muted">منبع: ${esc(p.source)}</p>`:''}<div class="toolbar"><button class="gold" onclick="approve(${p.id},true)">تأیید و انتشار</button><button class="red" onclick="approve(${p.id},false)">رد مطلب</button></div></article>`).join('')||'<div class="empty">مطلبی در انتظار بررسی نیست.</div>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script></body></html>
